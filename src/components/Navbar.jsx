@@ -155,7 +155,7 @@ export default function Navbar() {
               {accountOpen && (
                 <div className="absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-xl">
                   <Link
-                    to="/dashboard"
+                    to="/orders"
                     onClick={() => setAccountOpen(false)}
                     className="block rounded-xl px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-orange-50 hover:text-primary"
                   >
