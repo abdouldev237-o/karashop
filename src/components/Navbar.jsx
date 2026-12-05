@@ -72,13 +72,16 @@ export default function Navbar() {
           className="flex shrink-0 items-center gap-2"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-orange-200">
-            <BookOpen size={22} strokeWidth={2.4} />
-          </span>
 
-          <span className="text-[23px] font-black tracking-tight text-gray-950">
-            kara<span className="text-primary">Shop</span>
+          <span className="text-[23px] w-40 font-black tracking-tight text-gray-950">
+            <img
+              src="/images/logo.png"
+              alt="Karashop logo"
+              fetchPriority="high"
+              className="relative z-10 mx-auto h-auto w-full object-contain"
+            />
           </span>
+          
         </Link>
 
         <form

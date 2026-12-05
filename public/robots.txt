@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /dashboard/
+Disallow: /orders
+Disallow: /upload
+Disallow: /profile
+Disallow: /admin
+
+Sitemap: https://karashop-cm.vercel.app/sitemap.xml

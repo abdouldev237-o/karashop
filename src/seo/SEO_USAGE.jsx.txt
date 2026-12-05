@@ -1,0 +1,37 @@
+INTEGRATION EXAMPLES — use your actual product image field name.
+
+Home.jsx:
+import SEO from "../seo/SEO";
+Inside return:
+<SEO title="Acheter et vendre des PDF au Cameroun"
+ description="Trouvez des cours, exposés, modèles de CV, ebooks et ressources numériques sur KaraShop."
+ path="/" />
+
+ProductDetail.jsx:
+import SEO from "../seo/SEO";
+Inside return after product state is available:
+<SEO
+ title={product?.title || "Produit PDF"}
+ description={product?.description || "Découvrez ce PDF sur KaraShop."}
+ path={`/product/${product?.slug || slug}`}
+ image={product?.cover_url || product?.cover}
+ type="product"
+ product={product ? {
+   name: product.title,
+   description: product.description,
+   image: product.cover_url || product.cover,
+   price: product.price,
+   url: `/product/${product.slug}`,
+ } : undefined}
+/>
+Replace cover_url/cover with the exact image URL field from your API response.
+Only pass product structured data for public approved products with a real numeric price.
+
+Login.jsx:
+<SEO title="Connexion" description="Connectez-vous à KaraShop." path="/login" noindex />
+
+Register.jsx:
+<SEO title="Créer un compte" description="Inscrivez-vous sur KaraShop." path="/register" noindex />
+
+Add noindex to all private routes: /dashboard, /dashboard/products, /dashboard/seller-orders,
+/orders, /upload, /profile, /admin. Do not add SEO Product data to private or pending products.

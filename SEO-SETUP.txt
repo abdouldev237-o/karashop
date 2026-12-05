@@ -1,0 +1,52 @@
+KARASHOP — SEO FILES FOR YOUR EXISTING VITE FRONTEND
+
+Copy each file into the matching path. This is not a replacement project and does not include your logo.
+
+FILES
+- public/robots.txt
+- public/sitemap.xml
+- public/llms.txt
+- public/site.webmanifest
+- src/seo/seoConfig.js
+- src/seo/SEO.jsx
+- src/seo/SEO_USAGE.jsx.txt
+- scripts/generate-sitemap.mjs
+
+1) In index.html, inside <head>, add:
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#ff6b00" />
+<meta name="description" content="Découvrez KaraShop, la marketplace camerounaise de PDF : cours, exposés, modèles de CV, ebooks, business plans et ressources numériques." />
+<link rel="canonical" href="https://karashop-cm.vercel.app/" />
+<meta property="og:site_name" content="KaraShop" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://karashop-cm.vercel.app/" />
+<meta property="og:title" content="KaraShop — Achetez et vendez des PDF au Cameroun" />
+<meta property="og:description" content="Trouvez et vendez des cours, exposés, modèles de CV, ebooks et ressources numériques sur KaraShop." />
+<meta property="og:image" content="https://karashop-cm.vercel.app/logo.png" />
+Change /logo.png to the real URL of the logo already in your public folder.
+
+2) Add SEO component to Home and ProductDetail using SEO_USAGE.jsx.txt.
+Use noindex on Login, Register and every private page.
+
+3) In package.json, add this entry to the existing scripts object:
+"prebuild": "node scripts/generate-sitemap.mjs"
+Do not replace your existing build script. The generator expects:
+https://karashop-backend.vercel.app/api/products/
+It reads a plain array or DRF pagination {results, next}. If your API URL differs, change the fallback in scripts/generate-sitemap.mjs or set VITE_API_URL in the build environment.
+
+4) Vercel must rewrite React Router routes to index.html. If you already have vercel.json, merge this rewrite into it instead of overwriting existing settings:
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+
+5) Check after deployment:
+https://karashop-cm.vercel.app/robots.txt
+https://karashop-cm.vercel.app/sitemap.xml
+https://karashop-cm.vercel.app/llms.txt
+https://karashop-cm.vercel.app/site.webmanifest
+
+6) Search engine registration:
+- Google Search Console: add URL-prefix property https://karashop-cm.vercel.app/; verify with the exact HTML tag or HTML file Google gives you; submit https://karashop-cm.vercel.app/sitemap.xml.
+- Bing Webmaster Tools: add/verify the site and submit the same sitemap. Bing supports IndexNow for notifying participating engines about changed URLs; it requires a real key and a publishing workflow.
+- Search engines choose their own snippets and sitelinks. No file can guarantee KaraShop appears first for broad searches such as “Kara” or “PDF”, or force Login and Sell links to appear below the result. “KaraShop” is the most distinctive brand query.
+- llms.txt is optional guidance for AI systems, not a guaranteed AI-indexing mechanism. Helpful, crawlable public product descriptions matter more.

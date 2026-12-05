@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-
+import SEO from "../seo/SEO";
 import api from '../api/axios'
 import ProductCard from '../components/ProductCard'
 import CategoryPills from '../components/CategoryPills'
@@ -138,6 +138,9 @@ export default function Home() {
 
   return (
     <div>
+        <SEO title="Acheter et vendre des PDF au Cameroun"
+ description="Trouvez des cours, exposés, modèles de CV, ebooks et ressources numériques sur KaraShop."
+ path="/" />
       {/* HERO */}
       <section className="overflow-hidden bg-white">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1fr_1.05fr] lg:px-8 lg:py-16">

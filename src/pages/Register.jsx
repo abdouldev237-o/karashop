@@ -11,6 +11,7 @@ import {
   Store,
   UserRound,
 } from 'lucide-react'
+import SEO from "../seo/SEO";
 
 import Button from '../components/Button'
 import { useAuth } from '../context/AuthContext'
@@ -99,6 +100,7 @@ export default function Register() {
 
   return (
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-12">
+        <SEO title="Créer un compte" description="Inscrivez-vous sur KaraShop." path="/register" noindex />
       <div className="w-full max-w-lg">
         <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-xl shadow-gray-200/50 sm:p-9">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-orange-200">

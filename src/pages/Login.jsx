@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, Eye, EyeOff, LockKeyhole, UserRound } from 'lucide-react'
-
+import SEO from "../seo/SEO";
 import Button from '../components/Button'
 import { useAuth } from '../context/AuthContext'
 
@@ -55,6 +55,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-12">
+        <SEO title="Connexion" description="Connectez-vous à KaraShop." path="/login" noindex />
       <div className="w-full max-w-md">
         <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-xl shadow-gray-200/50 sm:p-9">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-orange-200">

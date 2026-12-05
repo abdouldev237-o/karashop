@@ -1,0 +1,10 @@
+{
+  "name": "KaraShop",
+  "short_name": "KaraShop",
+  "description": "Achetez et vendez des ressources PDF au Cameroun.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff6b00",
+  "lang": "fr-CM"
+}

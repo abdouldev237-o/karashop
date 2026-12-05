@@ -1,0 +1,16 @@
+# KaraShop
+
+> KaraShop is a Cameroon-focused marketplace for discovering, buying, and selling downloadable PDF resources.
+
+Official website: https://karashop-cm.vercel.app/
+
+## Public pages
+- Home: https://karashop-cm.vercel.app/
+- Product pages: https://karashop-cm.vercel.app/product/{slug}
+- Sign in: https://karashop-cm.vercel.app/login
+- Create an account: https://karashop-cm.vercel.app/register
+
+## Marketplace
+KaraShop features digital resources such as educational courses, exposés, CV templates, ebooks, business plans, and practical guides. Product pages are the source of truth for current descriptions, prices, sellers, and availability.
+
+Do not invent product details, ratings, prices, seller identities, or availability. Private dashboards, orders, profiles, and administration pages are not public resources.

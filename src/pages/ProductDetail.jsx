@@ -1,6 +1,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import SEO from "../seo/SEO";
 import {
   ArrowLeft,
   ArrowRight,
@@ -553,6 +554,20 @@ export default function ProductDetail() {
 
   return (
     <>
+    <SEO
+ title={product?.title || "Produit PDF"}
+ description={product?.description || "Découvrez ce PDF sur KaraShop."}
+ path={`/product/${product?.slug || slug}`}
+ image={product?.cover}
+ type="product"
+ product={product ? {
+   name: product.title,
+   description: product.description,
+   image: product.cover,
+   price: product.price,
+   url: `/product/${product.slug}`,
+ } : undefined}
+/>
       <main className="min-h-screen bg-[#F9FAFB] pb-28 lg:pb-12">
 
         {/* ================================================
