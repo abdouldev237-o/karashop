@@ -232,7 +232,7 @@ export default function UploadProduct() {
 
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (requestError) {
-      setError(getErrorMessage(requestError))
+      setError(getErrorMessage(requestError) + "contact the developer (+237 6 93 14 92 22)")
     } finally {
       setLoading(false)
     }

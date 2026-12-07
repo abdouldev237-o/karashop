@@ -21,6 +21,7 @@ function getErrorMessage(error) {
   return 'Connexion impossible. Vérifiez vos informations et réessayez.'
 }
 
+
 export default function Login() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -37,9 +38,10 @@ export default function Login() {
 
     setLoading(true)
     setError('')
+    
 
     try {
-      await login({
+        await login({
         identifier: identifier.trim(),
         password,
       })
